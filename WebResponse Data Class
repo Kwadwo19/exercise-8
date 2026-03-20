@@ -1,0 +1,26 @@
+data class WebResponse(
+    val statusCode: Int,
+    val statusMessage: String,
+    val body: String?
+)
+
+fun main() {
+    
+    val successResponse = WebResponse(200, "OK", "<html>Success Page</html>")
+
+   
+    val notFoundResponse = WebResponse(404, "Not Found", null)
+
+    println(successResponse)
+    println(notFoundResponse)
+
+    
+    println(describeStatus(201))
+    println(describeStatus(404))
+    println(describeStatus(503))
+
+    println(routeRequest("/home", "Kwadwo"))
+    println(routeRequest("/grades", "Kwadwo"))
+    println(routeRequest("/grades", null))
+    println(routeRequest("/random", null))
+}
